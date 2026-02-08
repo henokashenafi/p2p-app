@@ -1,0 +1,36 @@
+{
+  "name": "frontend-mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^1.24.0",
+    "@react-navigation/native": "^7.1.28",
+    "@react-navigation/stack": "^7.7.1",
+    "@reown/appkit": "^1.8.17",
+    "@tanstack/react-query": "^5.90.20",
+    "@wagmi/core": "^3.3.2",
+    "@walletconnect/ethereum-provider": "^2.23.4",
+    "@walletconnect/modal-react-native": "^1.1.0",
+    "@web3modal/wagmi-react-native": "^2.0.5",
+    "babel-preset-expo": "~54.0.10",
+    "buffer": "^6.0.3",
+    "expo": "~54.0.33",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "^2.30.0",
+    "react-native-get-random-values": "^2.0.0",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.23.0",
+    "react-native-svg": "^15.15.2",
+    "text-encoding": "^0.7.0",
+    "viem": "^2.45.1"
+  },
+  "private": true
+}

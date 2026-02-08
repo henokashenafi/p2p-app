@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  /* Default to Dark Mode theme as per design */
+  --background: #0A192F;
+  --foreground: #ffffff;
+  
+  /* Brand Colors */
+  --color-base: #0A192F;
+  --color-action: #00F5FF;
+  --color-trust: #F2C94C;
+  --color-success: #27AE60;
+  
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-brand-base: var(--color-base);
+  --color-brand-action: var(--color-action);
+  --color-brand-trust: var(--color-trust);
+  --color-brand-success: var(--color-success);
+
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+

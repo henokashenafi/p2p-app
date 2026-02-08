@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  username       String   @unique
+  email          String   @unique
+  password_hash  String
+  wallet_address String?  @unique
+  kyc_status     KYCStatus @default(PENDING)
+  role           Role      @default(USER)
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+
+  trades_posted    Trade[] @relation("TradePoster")
+  trades_accepted  Trade[] @relation("TradeCounterparty")
+  messages_sent    Message[]
+  notifications    Notification[]
+  disputes_started Dispute[]
+}
+
+model Trade {
+  id              String      @id @default(uuid())
+  poster_id       String
+  counterparty_id String?
+  type            TradeType
+  crypto_type     String      // ETH, BTC, USDT
+  amount          Decimal     // Crypto amount
+  price           Decimal     // Fiat price
+  status          TradeStatus @default(PENDING)
+  payment_methods String      // JSON string of allowed methods
+  escrow_id       Int?        // Smart Contract Trade ID
+  created_at      DateTime    @default(now())
+  updated_at      DateTime    @updatedAt
+
+  poster          User        @relation("TradePoster", fields: [poster_id], references: [id])
+  counterparty    User?       @relation("TradeCounterparty", fields: [counterparty_id], references: [id])
+  messages        Message[]
+  disputes        Dispute[]
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  trade_id   String
+  sender_id  String
+  content    String
+  file_url   String?
+  created_at DateTime @default(now())
+
+  trade      Trade    @relation(fields: [trade_id], references: [id])
+  sender     User     @relation(fields: [sender_id], references: [id])
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  user_id     String
+  type        String   // TRADE_UPDATE, CHAT, DISPUTE
+  content     String
+  read_status Boolean  @default(false)
+  created_at  DateTime @default(now())
+
+  user        User     @relation(fields: [user_id], references: [id])
+}
+
+model Dispute {
+  id           String        @id @default(uuid())
+  trade_id     String
+  initiator_id String
+  reason       String
+  status       DisputeStatus @default(OPEN)
+  created_at   DateTime      @default(now())
+  resolved_at  DateTime?
+
+  trade        Trade         @relation(fields: [trade_id], references: [id])
+  initiator    User          @relation(fields: [initiator_id], references: [id])
+}
+
+enum TradeStatus {
+  PENDING
+  ACCEPTED
+  DELIVERED
+  COMPLETED
+  DISPUTE
+  CANCELLED
+}
+
+enum TradeType {
+  BUY
+  SELL
+}
+
+enum KYCStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum DisputeStatus {
+  OPEN
+  RESOLVED
+}
