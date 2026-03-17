@@ -1,34 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  /* Default to Dark Mode theme as per design */
-  --background: #0A192F;
-  --foreground: #ffffff;
-  
-  /* Brand Colors */
-  --color-base: #0A192F;
-  --color-action: #00F5FF;
-  --color-trust: #F2C94C;
-  --color-success: #27AE60;
-  
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+@layer theme {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #000000;
+    --card-foreground: #ffffff;
+    --popover: #000000;
+    --popover-foreground: #ffffff;
+    --primary: #D4AF37;
+    --primary-foreground: #000000;
+    --secondary: #000000;
+    --secondary-foreground: #ffffff;
+    --muted: #000000;
+    --muted-foreground: rgba(255, 255, 255, 0.7);
+    --accent: #D4AF37;
+    --accent-foreground: #000000;
+    --destructive: #D4AF37;
+    --destructive-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.12);
+    --input: #000000;
+    --ring: #D4AF37;
+    --radius: 1rem;
+
+    /* P2P Trading Platform Brand Colors */
+    --color-buy: #D4AF37;
+    --color-sell: #D4AF37;
+    --color-brand-primary: #D4AF37;
+    --color-dark-text: #000000;
+    --color-light-bg: #000000;
+    --color-accent-info: #D4AF37;
+    --color-disabled: rgba(255, 255, 255, 0.4);
+  }
 }
 
-@theme {
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
-  --color-brand-base: var(--color-base);
-  --color-brand-action: var(--color-action);
-  --color-brand-trust: var(--color-trust);
-  --color-brand-success: var(--color-success);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans: var(--font-sans);
+  /* Brand Color Utilities */
+  --color-buy-action: var(--color-buy);
+  --color-sell-action: var(--color-sell);
+  --color-primary-brand: var(--color-brand-primary);
+  --color-text-dark: var(--color-dark-text);
+  --color-bg-light: var(--color-light-bg);
+  --color-info-accent: var(--color-accent-info);
+  --color-btn-disabled: var(--color-disabled);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
 }
 
+/* Custom Utilities */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.glass-card {
+  @apply bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+.glass-panel {
+  @apply bg-black/80 backdrop-blur-xl border-t border-white/10;
+}

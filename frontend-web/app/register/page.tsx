@@ -3,15 +3,55 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { Input } from '@/components/ui/Input';
+import { Button } from '@/components/ui/Button';
+import { Card, CardBody } from '@/components/ui/Card';
 
 export default function RegisterPage() {
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [errors, setErrors] = useState<{ username?: string; email?: string; password?: string }>({});
     const router = useRouter();
+
+    const validateForm = () => {
+        const newErrors: typeof errors = {};
+
+        // Username validation
+        if (!username) {
+            newErrors.username = 'Username is required';
+        } else if (username.length < 3) {
+            newErrors.username = 'Username must be at least 3 characters';
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+            newErrors.email = 'Email is required';
+        } else if (!emailRegex.test(email)) {
+            newErrors.email = 'Please enter a valid email address';
+        }
+
+        // Password validation
+        if (!password) {
+            newErrors.password = 'Password is required';
+        } else if (password.length < 8) {
+            newErrors.password = 'Password must be at least 8 characters';
+        } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(password)) {
+            newErrors.password = 'Password must contain uppercase, lowercase, and numbers';
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
 
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!validateForm()) {
+            return;
+        }
+
         // TODO: Connect to backend API
         console.log('Registering with', username, email, password);
         // Mock register success for now
@@ -19,57 +59,76 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-brand-base text-white">
-            <div className="w-full max-w-md p-8 bg-gray-900 rounded-lg shadow-xl border border-gray-800">
-                <h1 className="text-3xl font-bold mb-6 text-center text-brand-action">Create Account</h1>
-
-                <form onSubmit={handleRegister} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium mb-1">Username</label>
-                        <input
-                            type="text"
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
-                            className="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:border-brand-action outline-none"
-                            required
-                        />
+        <div className="flex min-h-screen flex-col items-center justify-center bg-black p-4">
+            <div className="w-full max-w-md">
+                {/* Logo/Brand */}
+                <div className="text-center mb-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#D4AF37] mb-4">
+                        <span className="text-2xl font-bold text-black">K</span>
                     </div>
+                    <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
+                    <p className="text-white/60">Join the P2P trading platform</p>
+                </div>
 
-                    <div>
-                        <label className="block text-sm font-medium mb-1">Email</label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:border-brand-action outline-none"
-                            required
-                        />
-                    </div>
+                <Card variant="elevated" className="p-6">
+                    <CardBody className="p-0">
+                        <form onSubmit={handleRegister} className="space-y-5">
+                            <Input
+                                type="text"
+                                label="Username"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                error={errors.username}
+                                placeholder="Enter your username"
+                                required
+                            />
 
-                    <div>
-                        <label className="block text-sm font-medium mb-1">Password</label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full p-2 rounded bg-gray-800 border border-gray-700 focus:border-brand-action outline-none"
-                            required
-                        />
-                    </div>
+                            <Input
+                                type="email"
+                                label="Email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                error={errors.email}
+                                placeholder="Enter your email"
+                                required
+                            />
 
-                    <button
-                        type="submit"
-                        className="w-full bg-brand-action text-brand-base font-bold py-2 rounded hover:opacity-90 transition-opacity mt-4"
-                    >
-                        Register
-                    </button>
-                </form>
+                            <Input
+                                type="password"
+                                label="Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                error={errors.password}
+                                helperText="At least 8 characters with uppercase, lowercase, and numbers"
+                                placeholder="Create a strong password"
+                                required
+                            />
 
-                <p className="mt-4 text-center text-sm text-gray-400">
-                    Already have an account?{' '}
-                    <Link href="/login" className="text-brand-action hover:underline">
-                        Login
-                    </Link>
+                            <Button
+                                type="submit"
+                                variant="primary"
+                                className="w-full text-sm"
+                            >
+                                Create Account
+                            </Button>
+                        </form>
+
+                        <div className="mt-6 text-center">
+                            <p className="text-sm text-white/60">
+                                Already have an account?{' '}
+                                <Link href="/login" className="text-[#D4AF37] hover:opacity-80 font-semibold">
+                                    Sign In
+                                </Link>
+                            </p>
+                        </div>
+                    </CardBody>
+                </Card>
+
+                <p className="mt-6 text-center text-xs text-white/50">
+                    By creating an account, you agree to our{' '}
+                    <a href="#" className="text-[#D4AF37] hover:underline">Terms of Service</a>
+                    {' '}and{' '}
+                    <a href="#" className="text-[#D4AF37] hover:underline">Privacy Policy</a>
                 </p>
             </div>
         </div>

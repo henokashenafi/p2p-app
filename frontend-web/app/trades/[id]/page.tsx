@@ -19,45 +19,45 @@ export default function TradeDetailPage({ params }: { params: Promise<{ id: stri
     };
 
     return (
-        <div className="min-h-screen bg-brand-base p-8 text-white">
+        <div className="min-h-screen bg-black p-8 text-white">
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                 {/* Trade Info Column */}
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-gray-900 border border-gray-800 rounded-lg p-6">
+                    <div className="bg-black border border-white/10 rounded-lg p-6">
                         <div className="flex justify-between items-center mb-4">
                             <h1 className="text-2xl font-bold">Trade #{id}</h1>
-                            <span className="bg-blue-900 text-blue-300 px-3 py-1 rounded text-sm font-bold">
+                            <span className="bg-[#D4AF37]/15 text-[#D4AF37] px-3 py-1 rounded text-sm font-bold">
                                 {trade.status}
                             </span>
                         </div>
 
                         <div className="grid grid-cols-2 gap-6 mb-6">
                             <div>
-                                <p className="text-gray-400 text-sm">Amount</p>
+                                <p className="text-white/60 text-sm">Amount</p>
                                 <p className="text-xl font-bold">{trade.amount} {trade.crypto}</p>
                             </div>
                             <div>
-                                <p className="text-gray-400 text-sm">Price</p>
-                                <p className="text-xl font-bold text-brand-trust">${trade.price}</p>
+                                <p className="text-white/60 text-sm">Price</p>
+                                <p className="text-xl font-bold text-[#D4AF37]">${trade.price}</p>
                             </div>
                             <div>
-                                <p className="text-gray-400 text-sm">Seller</p>
+                                <p className="text-white/60 text-sm">Seller</p>
                                 <p className="text-lg">{trade.poster}</p>
                             </div>
                         </div>
 
-                        <div className="bg-gray-800/50 p-4 rounded border border-gray-700">
-                            <h3 className="font-bold mb-2 text-brand-action">Action Required</h3>
-                            <p className="text-gray-300 text-sm mb-4">
+                        <div className="bg-white/5 p-4 rounded border border-[#D4AF37]/30">
+                            <h3 className="font-bold mb-2 text-[#D4AF37]">Action Required</h3>
+                            <p className="text-white/70 text-sm mb-4">
                                 Please transfer <strong>${trade.price}</strong> via Bank Transfer to the seller.
                                 Once sent, click "Mark as Paid".
                             </p>
                             <div className="flex gap-4">
-                                <button className="bg-brand-action text-brand-base font-bold px-4 py-2 rounded hover:opacity-90">
+                                <button className="bg-[#D4AF37] text-black font-bold px-4 py-2 rounded hover:opacity-90">
                                     Mark as Paid
                                 </button>
-                                <button className="bg-red-900/50 text-red-400 border border-red-900 px-4 py-2 rounded hover:bg-red-900/80">
+                                <button className="bg-black text-[#D4AF37] border border-[#D4AF37]/60 px-4 py-2 rounded hover:bg-[#D4AF37]/10">
                                     Raise Dispute
                                 </button>
                             </div>
